@@ -1,0 +1,15 @@
+<h2 style="text-align: center; margin-top: 3rem;">Weather Forecast Detail</h2>
+
+<div style="margin-left: 41.5rem;">
+  <p style="font-size: 20px;margin-top: 15px;">Temperature: <%= @weather[:temperature] %> °C</p>
+  <p style="font-size: 20px;margin-top: 15px;">High: <%= @weather[:high] %> °C</p>
+  <p style="font-size: 20px;margin-top: 15px;">Low: <%= @weather[:low] %> °C</p>
+  <p style="font-size: 20px;margin-top: 15px;">Description: <%= @weather[:description] %></p>
+
+  <% if @from_cache %>
+    <p style="color: green;">(Loaded from cache)</p>
+  <% end %>
+
+  <%= link_to 'Check Another Location', root_path, class: 'btn btn-primary' %>
+</div>
+

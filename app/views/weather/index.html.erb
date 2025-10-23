@@ -1,0 +1,13 @@
+<div style="margin-top: 10rem;">
+  <h1 style="text-align: center;">Weather Forecast</h1>
+
+  <%= form_tag(weather_fetch_path, method: :post, style: "display: inline-grid; margin-left: 45rem;") do %>
+    <%= label_tag(:address, "Enter Location:", style: "text-align: center; font-size: 15px; margin-bottom: 15px; display: block;") %>
+    <%= text_field_tag(:address) %>
+    <%= submit_tag "Get Forecast", class: "btn btn-primary" %>
+  <% end %>
+
+  <% if flash[:error] %>
+    <p style="color: red; text-align: center;"><%= flash[:error] %></p>
+  <% end %>
+</div>
