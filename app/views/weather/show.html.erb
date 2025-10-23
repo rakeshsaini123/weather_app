@@ -1,15 +1,34 @@
-<h2 style="text-align: center; margin-top: 3rem;">Weather Forecast Detail</h2>
+<%= render "shared/flash_messages" %>
 
-<div style="margin-left: 41.5rem;">
-  <p style="font-size: 20px;margin-top: 15px;">Temperature: <%= @weather[:temperature] %> °C</p>
-  <p style="font-size: 20px;margin-top: 15px;">High: <%= @weather[:high] %> °C</p>
-  <p style="font-size: 20px;margin-top: 15px;">Low: <%= @weather[:low] %> °C</p>
-  <p style="font-size: 20px;margin-top: 15px;">Description: <%= @weather[:description] %></p>
+<% if @weather.is_a?(Hash) %>
+  <h2 style="text-align: center; margin-top: 3rem;">Weather Forecast Detail</h2>
 
-  <% if @from_cache %>
-    <p style="color: green;">(Loaded from cache)</p>
-  <% end %>
+  <div style="margin-left: 41.5rem;">
+    <p style="font-size: 20px; margin-top: 15px;">
+      Temperature: <%= @weather[:temperature] %> °C
+    </p>
+    <p style="font-size: 20px; margin-top: 15px;">
+      High: <%= @weather[:high] %> °C
+    </p>
+    <p style="font-size: 20px; margin-top: 15px;">
+      Low: <%= @weather[:low] %> °C
+    </p>
+    <p style="font-size: 20px; margin-top: 15px;">
+      Description: <%= @weather[:description].capitalize %>
+    </p>
 
-  <%= link_to 'Check Another Location', root_path, class: 'btn btn-primary' %>
-</div>
+    <% if @from_cache %>
+      <p style="color: green; margin-top: 15px;">(Loaded from cache)</p>
+    <% end %>
 
+    <%= link_to 'Check Another Location', root_path, class: 'btn btn-primary', style: "margin-top: 1.5rem;" %>
+  </div>
+
+<% else %>
+  <div style="text-align: center; margin-top: 3rem;">
+    <p style="font-size: 18px; color: #555;">
+      No weather data available to display.
+    </p>
+    <%= link_to 'Check Another Location', root_path, class: 'btn btn-primary', style: "margin-top:1.5rem;" %>
+  </div>
+<% end %>
